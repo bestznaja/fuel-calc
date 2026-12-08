@@ -53,9 +53,13 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs { grid-template-columns: repeat(4, 1fr); }
     }
 
     .tab-btn {
@@ -222,22 +226,24 @@
     <header>
       <div class="badge">วิชาการขนส่งด้วยรถยนต์ — บทที่ 5 &amp; สป.3</div>
       <h1>คำนวณการขนส่งบทที่ 5 และน้ำมันเชื้อเพลิง (สป.3)</h1>
-      <p>คำนวณการขนโดยตรง เทียวขน และส่งทอด พร้อมคำนวณปริมาณน้ำมัน (ลิตร) ที่ต้องใช้และวิธีคิดทีละขั้นตอน</p>
+      <p>คำนวณการขนโดยตรง เทียวขน ส่งทอด และคำนวณน้ำมันเชื้อเพลิงแยกเฉพาะ พร้อมแสดงวิธีคิดทีละขั้นตอน</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('direct', this)">1. ขนโดยตรง + น้ำมัน</button>
-      <button class="tab-btn" onclick="switchTab('shuttle', this)">2. เทียวขน + น้ำมัน</button>
-      <button class="tab-btn" onclick="switchTab('relay', this)">3. ส่งทอด + น้ำมัน</button>
+      <button class="tab-btn active" onclick="switchTab('direct', this)">1. ขนโดยตรง</button>
+      <button class="tab-btn" onclick="switchTab('shuttle', this)">2. เทียวขน</button>
+      <button class="tab-btn" onclick="switchTab('relay', this)">3. ส่งทอด (Relay)</button>
+      <button class="tab-btn" onclick="switchTab('fuel', this)">4. คำนวณน้ำมัน (สป.3)</button>
     </div>
 
     <!-- PANEL 1: DIRECT HAUL -->
     <section id="panel-direct" class="panel active">
       <div class="card">
-        <div class="card-title">1. การขนส่งโดยตรง (Direct Haul) + คำนวณน้ำมัน (สป.3)</div>
+        <div class="card-title">1. การขนส่งโดยตรง (Direct Haul) — บทที่ 5</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadDirectPreset(645, 4, 36, 40, 3, 0)">ตัวอย่าง: 645 ตัน / 40 กม. / 3 กม./ลิตร</button>
-          <button class="preset-btn" onclick="loadDirectPreset(342, 4, 36, 50, 3, 0)">ตัวอย่าง: 342 ตัน / 50 กม. / 3 กม./ลิตร</button>
+          <button class="preset-btn" onclick="loadDirectPreset(645, 4, 36)">ตัวอย่าง 1: 645 ตัน (รยบ.เบา)</button>
+          <button class="preset-btn" onclick="loadDirectPreset(342, 4, 36)">ตัวอย่าง 2: 342 ตัน (รยบ.เบา)</button>
+          <button class="preset-btn" onclick="loadDirectPreset(360, 4, 36)">ตัวอย่างสไลด์: 360 ตัน</button>
         </div>
         <div class="grid">
           <div class="field">
@@ -257,27 +263,8 @@
               <option value="18">รยบ.หนัก 60 ตัน (75% = 18 คัน)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="d-dist">ระยะทางเที่ยวเดียว (กม.)</label>
-            <input type="number" id="d-dist" value="40" step="any" min="0" />
-          </div>
-          <div class="field">
-            <label for="d-roundtrip">รูปแบบระยะทาง</label>
-            <select id="d-roundtrip">
-              <option value="2" selected>คิดไป–กลับ (× 2)</option>
-              <option value="1">คิดเที่ยวเดียว (× 1)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="d-kml">อัตราสิ้นเปลือง (กม./ลิตร)</label>
-            <input type="number" id="d-kml" value="3" step="any" min="0.1" />
-          </div>
-          <div class="field">
-            <label for="d-reserve">เผื่อสำรอง (%)</label>
-            <input type="number" id="d-reserve" value="0" step="any" min="0" />
-          </div>
         </div>
-        <button class="calc-btn" onclick="calcDirect()">คำนวณขนโดยตรง + น้ำมัน</button>
+        <button class="calc-btn" onclick="calcDirect()">คำนวณการขนโดยตรง</button>
       </div>
       <div class="card" id="direct-result"></div>
     </section>
@@ -285,10 +272,11 @@
     <!-- PANEL 2: SHUTTLE -->
     <section id="panel-shuttle" class="panel">
       <div class="card">
-        <div class="card-title">2. การเทียวขน (Shuttle) + คำนวณน้ำมัน (สป.3)</div>
+        <div class="card-title">2. การเทียวขน (Shuttle) — บทที่ 5</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadShuttlePreset(40, 645, 60, 2.5, 20, 4, 36, 3, 0)">โจทย์ 1: 40 กม. / 60 กม.ชม.</button>
-          <button class="preset-btn" onclick="loadShuttlePreset(50, 645, 50, 2.5, 20, 4, 36, 3, 0)">โจทย์ 2: 50 กม. / 50 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadShuttlePreset(40, 645, 60, 2.5, 20, 4, 36)">โจทย์ 1: 40 กม. / 60 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadShuttlePreset(50, 645, 50, 2.5, 20, 4, 36)">โจทย์ 2: 50 กม. / 50 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadShuttlePreset(40, 576, 32, 2.5, 20, 4, 36)">ตัวอย่างสไลด์: 40 กม. / 32 กม.ชม.</button>
         </div>
         <div class="grid">
           <div class="field">
@@ -324,16 +312,8 @@
               <option value="18">รยบ.หนัก 60 ตัน (75% = 18 คัน)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="s-kml">อัตราสิ้นเปลือง (กม./ลิตร)</label>
-            <input type="number" id="s-kml" value="3" step="any" min="0.1" />
-          </div>
-          <div class="field">
-            <label for="s-reserve">เผื่อสำรอง (%)</label>
-            <input type="number" id="s-reserve" value="0" step="any" min="0" />
-          </div>
         </div>
-        <button class="calc-btn" onclick="calcShuttle()">คำนวณเทียวขน + น้ำมัน</button>
+        <button class="calc-btn" onclick="calcShuttle()">คำนวณการเทียวขน</button>
       </div>
       <div class="card" id="shuttle-result"></div>
     </section>
@@ -341,10 +321,10 @@
     <!-- PANEL 3: RELAY -->
     <section id="panel-relay" class="panel">
       <div class="card">
-        <div class="card-title">3. การส่งทอด (Relay) + คำนวณน้ำมัน (สป.3)</div>
+        <div class="card-title">3. การส่งทอด (Relay) — บทที่ 5</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadRelayPreset(350, 576, 32, 12, 24, 1, 0)">ตัวอย่าง 1: 350 กม. / 576 ตัน</button>
-          <button class="preset-btn" onclick="loadRelayPreset(456, 645, 40, 12, 24, 1, 0)">ตัวอย่าง 2: 456 กม. / 645 ตัน</button>
+          <button class="preset-btn" onclick="loadRelayPreset(350, 576, 32, 12, 24)">ตัวอย่าง 1: 350 กม. / 576 ตัน / 32 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadRelayPreset(456, 645, 40, 12, 24)">ตัวอย่าง 2: 456 กม. / 645 ตัน / 40 กม.ชม.</button>
         </div>
         <div class="grid">
           <div class="field">
@@ -372,26 +352,60 @@
               <option value="36">รยบ.เบา (75% = 36 คัน)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="r-kml">อัตราสิ้นเปลือง (กม./ลิตร)</label>
-            <input type="number" id="r-kml" value="1" step="any" min="0.1" />
-          </div>
-          <div class="field">
-            <label for="r-reserve">เผื่อสำรอง (%)</label>
-            <input type="number" id="r-reserve" value="0" step="any" min="0" />
-          </div>
         </div>
-        <button class="calc-btn" onclick="calcRelay()">คำนวณส่งทอด + น้ำมัน</button>
+        <button class="calc-btn" onclick="calcRelay()">คำนวณการส่งทอด (Relay)</button>
       </div>
       <div class="card" id="relay-result"></div>
     </section>
 
+    <!-- PANEL 4: FUEL (POL) -->
+    <section id="panel-fuel" class="panel">
+      <div class="card">
+        <div class="card-title">4. คำนวณน้ำมันเชื้อเพลิง (สป.3)</div>
+        <div class="preset-row">
+          <button class="preset-btn" onclick="loadFuelPreset(36, 40, 2, 4, 3, 0)">รยบ.ใหญ่ (36 คัน / 40 กม. / 4 เที่ยว / 3 กม.ลิตร)</button>
+          <button class="preset-btn" onclick="loadFuelPreset(24, 144, 2, 2, 1, 0)">รถหัวลากทางราบ (24 คัน / 144 กม. / 2 เที่ยว / 1 กม.ลิตร)</button>
+          <button class="preset-btn" onclick="loadFuelPreset(18, 50, 2, 1, 0.8, 10)">ทางลาดชัน + สำรอง 10%</button>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="f-veh">จำนวนรถ (คัน)</label>
+            <input type="number" id="f-veh" value="36" step="1" min="1" />
+          </div>
+          <div class="field">
+            <label for="f-dist">ระยะทางเที่ยวเดียว (กม.)</label>
+            <input type="number" id="f-dist" value="40" step="any" min="0" />
+          </div>
+          <div class="field">
+            <label for="f-roundtrip">รูปแบบระยะทาง</label>
+            <select id="f-roundtrip">
+              <option value="2" selected>คิดไป–กลับ (× 2)</option>
+              <option value="1">คิดเที่ยวเดียว (× 1)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-trips">จำนวนเที่ยว</label>
+            <input type="number" id="f-trips" value="4" step="any" min="1" />
+          </div>
+          <div class="field">
+            <label for="f-kml">อัตราสิ้นเปลือง (กม./ลิตร)</label>
+            <input type="number" id="f-kml" value="3" step="any" min="0.1" />
+          </div>
+          <div class="field">
+            <label for="f-reserve">เผื่อสำรอง (%)</label>
+            <input type="number" id="f-reserve" value="0" step="any" min="0" />
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcFuel()">คำนวณปริมาณน้ำมัน (สป.3)</button>
+      </div>
+      <div class="card" id="fuel-result"></div>
+    </section>
+
     <div class="rule-box">
-      <strong>หลักเกณฑ์การคำนวณน้ำมันเชื้อเพลิง (สป.3) และบทที่ 5:</strong>
+      <strong>หลักเกณฑ์การคำนวณ (บทที่ 5 และ สป.3):</strong>
       <ul>
-        <li><strong>สูตรน้ำมัน (สป.3):</strong> <code>ระยะทางรวม (กม.) ÷ อัตราสิ้นเปลือง (กม./ลิตร)</code> (โดยระยะทางรวม = 2 × ระยะทาง × จำนวนเที่ยว × จำนวนรถ)</li>
-        <li><strong>อัตราสิ้นเปลืองอ้างอิง (บทที่ 1):</strong> รยบ.ขนาดใหญ่ (FAW / Isuzu) ≈ <strong>3 กม./ลิตร</strong> | รถหัวลาก/ลากจูงหนัก (Renault / Benz / M911) ทางราบ ≈ <strong>1 กม./ลิตร</strong></li>
-        <li><strong>การปัดเศษบทที่ 5:</strong> จำนวนเที่ยว/วัน <strong>ปัดลง</strong> | จำนวนยานพาหนะ <strong>ปัดขึ้น</strong></li>
+        <li><strong>บทที่ 5:</strong> รยบ.เบา ถนน อจย. = 4 ตัน/คัน (36 คัน/กองร้อย) | <strong>จำนวนเที่ยวปัดลง / จำนวนรถปัดขึ้น</strong></li>
+        <li><strong>น้ำมัน (สป.3):</strong> <code>ระยะทางรวม (กม.) ÷ อัตราสิ้นเปลือง (กม./ลิตร)</code> | รยบ.ขนาดใหญ่ ≈ <strong>3 กม./ลิตร</strong>, รถหัวลากทางราบ ≈ <strong>1 กม./ลิตร</strong></li>
       </ul>
     </div>
 
@@ -406,17 +420,14 @@
       document.getElementById('panel-' + tab).classList.add('active');
     }
 
-    function loadDirectPreset(tons, cap, unit, dist, kml, res) {
+    function loadDirectPreset(tons, cap, unit) {
       document.getElementById('d-tons').value = tons;
       document.getElementById('d-cap').value = cap;
       document.getElementById('d-unit').value = unit;
-      document.getElementById('d-dist').value = dist;
-      document.getElementById('d-kml').value = kml;
-      document.getElementById('d-reserve').value = res;
       calcDirect();
     }
 
-    function loadShuttlePreset(dist, tons, rate, delay, work, cap, unit, kml, res) {
+    function loadShuttlePreset(dist, tons, rate, delay, work, cap, unit) {
       document.getElementById('s-dist').value = dist;
       document.getElementById('s-tons').value = tons;
       document.getElementById('s-rate').value = rate;
@@ -424,68 +435,55 @@
       document.getElementById('s-work').value = work;
       document.getElementById('s-cap').value = cap;
       document.getElementById('s-unit').value = unit;
-      document.getElementById('s-kml').value = kml;
-      document.getElementById('s-reserve').value = res;
       calcShuttle();
     }
 
-    function loadRelayPreset(dist, tons, rate, cap, unit, kml, res) {
+    function loadRelayPreset(dist, tons, rate, cap, unit) {
       document.getElementById('relay-dist').value = dist;
       document.getElementById('r-tons').value = tons;
       document.getElementById('r-rate').value = rate;
       document.getElementById('r-cap').value = cap;
       document.getElementById('r-unit').value = unit;
-      document.getElementById('r-kml').value = kml;
-      document.getElementById('r-reserve').value = res;
       calcRelay();
+    }
+
+    function loadFuelPreset(veh, dist, rt, trips, kml, res) {
+      document.getElementById('f-veh').value = veh;
+      document.getElementById('f-dist').value = dist;
+      document.getElementById('f-roundtrip').value = rt;
+      document.getElementById('f-trips').value = trips;
+      document.getElementById('f-kml').value = kml;
+      document.getElementById('f-reserve').value = res;
+      calcFuel();
     }
 
     function calcDirect() {
       const tons = parseFloat(document.getElementById('d-tons').value);
       const cap = parseFloat(document.getElementById('d-cap').value);
       const unit = parseFloat(document.getElementById('d-unit').value);
-      const dist = parseFloat(document.getElementById('d-dist').value);
-      const mult = parseFloat(document.getElementById('d-roundtrip').value);
-      const kml = parseFloat(document.getElementById('d-kml').value);
-      const reserve = parseFloat(document.getElementById('d-reserve').value) || 0;
-      if ([tons, cap, unit, dist, kml].some(v => isNaN(v)) || cap <= 0 || unit <= 0 || kml <= 0) return;
+      if (isNaN(tons) || isNaN(cap) || cap <= 0 || isNaN(unit) || unit <= 0) return;
 
       const rawVeh = tons / cap;
       const veh = Math.ceil(rawVeh);
       const companies = veh / unit;
 
-      const totalKm = dist * mult * veh;
-      const baseFuel = totalKm / kml;
-      const totalFuel = baseFuel * (1 + reserve / 100);
-
       document.getElementById('direct-result').innerHTML = `
-        <div class="card-title">ผลการคำนวณ — ขนโดยตรง + น้ำมัน (สป.3)</div>
+        <div class="card-title">ผลการคำนวณ — การขนโดยตรง (Direct Haul)</div>
         <div class="summary-grid">
           <div class="stat-box"><div class="label">จำนวนยานพาหนะ</div><div class="value">${veh} คัน</div></div>
-          <div class="stat-box"><div class="label">จำนวนกองร้อย</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
-          <div class="stat-box fuel"><div class="label">ระยะทางรวม</div><div class="value">${totalKm.toLocaleString()} กม.</div></div>
-          <div class="stat-box fuel"><div class="label">น้ำมันที่ต้องใช้</div><div class="value">${Math.ceil(totalFuel).toLocaleString()} ลิตร</div></div>
+          <div class="stat-box"><div class="label">จำนวนกองร้อย รยบ.</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
         </div>
         <div class="steps">
           <div class="step">
-            <div class="step-head">1. หาจำนวนยานพาหนะ</div>
-            <div class="formula">สูตร: จำนวนตันที่จะขน ÷ จำนวนตัน/คัน</div>
-            <div class="calc">= ${tons} ÷ ${cap} = ${rawVeh.toFixed(2)} → <strong>${veh} คัน</strong></div>
+            <div class="step-head">ขั้นตอนที่ 1 : หาจำนวนยานพาหนะ</div>
+            <div class="formula">สูตร: จำนวนยานพาหนะ = จำนวนตันที่จะขน ÷ จำนวนตัน/คัน</div>
+            <div class="calc">= ${tons} ÷ ${cap} = ${rawVeh.toFixed(2)} คัน → <strong>${veh} คัน</strong></div>
+            ${rawVeh % 1 !== 0 ? '<div class="note">* มีเศษปัดขึ้นเป็นจำนวนเต็ม</div>' : ''}
           </div>
           <div class="step">
-            <div class="step-head">2. หาจำนวนกองร้อย รยบ.</div>
-            <div class="formula">สูตร: จำนวนยานพาหนะ ÷ รถงานกองร้อย (75%)</div>
+            <div class="step-head">ขั้นตอนที่ 2 : หาจำนวนกองร้อย รยบ.</div>
+            <div class="formula">สูตร: จำนวนกองร้อย = จำนวนยานพาหนะ ÷ จำนวนรถงานต่อกองร้อย (75%)</div>
             <div class="calc">= ${veh} ÷ ${unit} = <strong>${companies.toFixed(2)} กองร้อย</strong></div>
-          </div>
-          <div class="step fuel-step">
-            <div class="step-head">3. คำนวณระยะทางรวมทั้งหมด</div>
-            <div class="formula">สูตร: ระยะทาง × ${mult === 2 ? '2 (ไป–กลับ)' : '1 (เที่ยวเดียว)'} × จำนวนรถ</div>
-            <div class="calc">= ${dist} × ${mult} × ${veh} = <strong>${totalKm.toLocaleString()} กม.</strong></div>
-          </div>
-          <div class="step fuel-step">
-            <div class="step-head">4. คำนวณปริมาณน้ำมันเชื้อเพลิง (สป.3)</div>
-            <div class="formula">สูตร: ระยะทางรวม ÷ อัตราสิ้นเปลือง${reserve > 0 ? ` (+ เผื่อสำรอง ${reserve}%)` : ''}</div>
-            <div class="calc">= ${totalKm.toLocaleString()} ÷ ${kml} = ${baseFuel.toFixed(2)} ลิตร${reserve > 0 ? ` → รวมสำรอง = ${totalFuel.toFixed(2)} ลิตร` : ''} → <strong>${Math.ceil(totalFuel).toLocaleString()} ลิตร</strong></div>
           </div>
         </div>
       `;
@@ -499,9 +497,7 @@
       const work = parseFloat(document.getElementById('s-work').value);
       const cap = parseFloat(document.getElementById('s-cap').value);
       const unit = parseFloat(document.getElementById('s-unit').value);
-      const kml = parseFloat(document.getElementById('s-kml').value);
-      const reserve = parseFloat(document.getElementById('s-reserve').value) || 0;
-      if ([dist, tons, rate, delay, work, cap, unit, kml].some(v => isNaN(v)) || rate <= 0 || cap <= 0 || unit <= 0 || kml <= 0) return;
+      if ([dist, tons, rate, delay, work, cap, unit].some(v => isNaN(v)) || rate <= 0 || cap <= 0 || unit <= 0) return;
 
       const turnaround = Number(((2 * dist) / rate + delay).toFixed(2));
       const rawTrips = work / turnaround;
@@ -511,40 +507,42 @@
       const veh = Math.ceil(rawVeh);
       const companies = veh / unit;
 
-      const totalKm = 2 * dist * trips * veh;
-      const baseFuel = totalKm / kml;
-      const totalFuel = baseFuel * (1 + reserve / 100);
-
       document.getElementById('shuttle-result').innerHTML = `
-        <div class="card-title">ผลการคำนวณ — เทียวขน + น้ำมัน (สป.3)</div>
+        <div class="card-title">ผลการคำนวณ — การเทียวขน (Shuttle)</div>
         <div class="summary-grid">
           <div class="stat-box"><div class="label">เวลาวงรอบ</div><div class="value">${turnaround} ชม.</div></div>
           <div class="stat-box"><div class="label">จำนวนเที่ยว/วัน</div><div class="value">${trips} เที่ยว</div></div>
+          <div class="stat-box"><div class="label">จำนวนตัน/วัน/คัน</div><div class="value">${tonsPerDayPerVeh} ตัน</div></div>
           <div class="stat-box"><div class="label">จำนวนยานพาหนะ</div><div class="value">${veh} คัน</div></div>
           <div class="stat-box"><div class="label">จำนวนกองร้อย</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
-          <div class="stat-box fuel"><div class="label">ระยะทางรวม/วัน</div><div class="value">${totalKm.toLocaleString()} กม.</div></div>
-          <div class="stat-box fuel"><div class="label">น้ำมันที่ต้องใช้/วัน</div><div class="value">${Math.ceil(totalFuel).toLocaleString()} ลิตร</div></div>
         </div>
         <div class="steps">
           <div class="step">
-            <div class="step-head">1. เวลาวงรอบ &amp; จำนวนเที่ยว/วัน</div>
-            <div class="formula">เวลาวงรอบ = (2 × ${dist} ÷ ${rate}) + ${delay} = ${turnaround} ชม.</div>
-            <div class="calc">จำนวนเที่ยว/วัน = ${work} ÷ ${turnaround} = ${rawTrips.toFixed(2)} → <strong>${trips} เที่ยว/วัน</strong> (ปัดลง)</div>
+            <div class="step-head">ขั้นตอนที่ 1 : หาเวลาวงรอบ</div>
+            <div class="formula">สูตร: เวลาวงรอบ = (2 × ระยะทาง ÷ อัตราการเคลื่อนที่) + เวลาที่เสียไป</div>
+            <div class="calc">= (2 × ${dist} ÷ ${rate}) + ${delay} = <strong>${turnaround} ชม.</strong></div>
           </div>
           <div class="step">
-            <div class="step-head">2. จำนวนตัน/วัน/คัน &amp; จำนวนยานพาหนะ</div>
-            <div class="formula">ตัน/วัน/คัน = ${cap} × ${trips} = ${tonsPerDayPerVeh} ตัน</div>
-            <div class="calc">จำนวนรถ = ${tons} ÷ ${tonsPerDayPerVeh} = ${rawVeh.toFixed(2)} → <strong>${veh} คัน</strong> (ปัดขึ้น) | <strong>${companies.toFixed(2)} กองร้อย</strong></div>
+            <div class="step-head">ขั้นตอนที่ 2 : หาจำนวนเที่ยว/วัน</div>
+            <div class="formula">สูตร: จำนวนเที่ยว/วัน = เวลาปฏิบัติงานต่อวัน ÷ เวลาวงรอบ</div>
+            <div class="calc">= ${work} ÷ ${turnaround} = ${rawTrips.toFixed(2)} → <strong>${trips} เที่ยว/วัน</strong></div>
+            ${rawTrips % 1 !== 0 ? '<div class="note">* จำนวนเที่ยวมีเศษ ปัดลงเป็นจำนวนเต็ม</div>' : ''}
           </div>
-          <div class="step fuel-step">
-            <div class="step-head">3. คำนวณระยะทางรวมทั้งหมดต่อวัน</div>
-            <div class="formula">สูตร: 2 (ไป–กลับ) × ระยะทาง × จำนวนเที่ยว/วัน × จำนวนรถ</div>
-            <div class="calc">= 2 × ${dist} × ${trips} × ${veh} = <strong>${totalKm.toLocaleString()} กม.</strong></div>
+          <div class="step">
+            <div class="step-head">ขั้นตอนที่ 3 : หาจำนวนตัน/วัน/คัน</div>
+            <div class="formula">สูตร: จำนวนตัน/วัน/คัน = จำนวนตัน/คัน × จำนวนเที่ยว/วัน</div>
+            <div class="calc">= ${cap} × ${trips} = <strong>${tonsPerDayPerVeh} ตัน/วัน/คัน</strong></div>
           </div>
-          <div class="step fuel-step">
-            <div class="step-head">4. คำนวณปริมาณน้ำมันเชื้อเพลิง (สป.3)</div>
-            <div class="formula">สูตร: ระยะทางรวม ÷ อัตราสิ้นเปลือง${reserve > 0 ? ` (+ เผื่อสำรอง ${reserve}%)` : ''}</div>
-            <div class="calc">= ${totalKm.toLocaleString()} ÷ ${kml} = ${baseFuel.toFixed(2)} ลิตร${reserve > 0 ? ` → รวมสำรอง = ${totalFuel.toFixed(2)} ลิตร` : ''} → <strong>${Math.ceil(totalFuel).toLocaleString()} ลิตร</strong></div>
+          <div class="step">
+            <div class="step-head">ขั้นตอนที่ 4 : หาจำนวนยานพาหนะ</div>
+            <div class="formula">สูตร: จำนวนยานพาหนะ = จำนวนตันที่จะขน ÷ จำนวนตัน/วัน/คัน</div>
+            <div class="calc">= ${tons} ÷ ${tonsPerDayPerVeh} = ${rawVeh.toFixed(2)} → <strong>${veh} คัน</strong></div>
+            ${rawVeh % 1 !== 0 ? '<div class="note">* จำนวนรถมีเศษ ปัดขึ้นเป็นจำนวนเต็ม</div>' : ''}
+          </div>
+          <div class="step">
+            <div class="step-head">ขั้นตอนที่ 5 : หาจำนวนกองร้อย รยบ.</div>
+            <div class="formula">สูตร: จำนวนกองร้อย = จำนวนยานพาหนะ ÷ จำนวนรถงานต่อกองร้อย (75%)</div>
+            <div class="calc">= ${veh} ÷ ${unit} = <strong>${companies.toFixed(2)} กองร้อย</strong></div>
           </div>
         </div>
       `;
@@ -556,9 +554,7 @@
       const rate = parseFloat(document.getElementById('r-rate').value);
       const cap = parseFloat(document.getElementById('r-cap').value);
       const unit = parseFloat(document.getElementById('r-unit').value);
-      const kml = parseFloat(document.getElementById('r-kml').value);
-      const reserve = parseFloat(document.getElementById('r-reserve').value) || 0;
-      if ([totalDist, tons, rate, cap, unit, kml].some(v => isNaN(v)) || rate <= 0 || cap <= 0 || unit <= 0 || kml <= 0) return;
+      if ([totalDist, tons, rate, cap, unit].some(v => isNaN(v)) || rate <= 0 || cap <= 0 || unit <= 0) return;
 
       const ttpDist = ((10 - 1) * rate) / 2;
       const fullLegs = Math.floor(totalDist / ttpDist);
@@ -567,47 +563,91 @@
       const totalLegs = remDist > 0 ? fullLegs + 1 : fullLegs;
 
       const fullLegVeh = Math.ceil(tons / (cap * 2));
-      const fullLegsKm = fullLegs * (2 * ttpDist * 2 * fullLegVeh);
-
-      let remTrips = 0, remVeh = 0, remKm = 0;
+      let remTurn = 0, remTrips = 0, remTons = 0, remVeh = 0;
       if (remDist > 0) {
-        const remTurn = Number(((2 * remDist) / rate + 1).toFixed(2));
+        remTurn = Number(((2 * remDist) / rate + 1).toFixed(2));
         remTrips = Math.floor(20 / remTurn);
-        remVeh = Math.ceil(tons / (cap * remTrips));
-        remKm = 2 * remDist * remTrips * remVeh;
+        remTons = cap * remTrips;
+        remVeh = Math.ceil(tons / remTons);
       }
 
       const totalVeh = fullLegs * fullLegVeh + remVeh;
       const companies = totalVeh / unit;
-      const totalKm = fullLegsKm + remKm;
-      const baseFuel = totalKm / kml;
-      const totalFuel = baseFuel * (1 + reserve / 100);
 
       document.getElementById('relay-result').innerHTML = `
-        <div class="card-title">ผลการคำนวณ — ส่งทอด (Relay) + น้ำมัน (สป.3)</div>
+        <div class="card-title">ผลการคำนวณ — การส่งทอด (Relay)</div>
         <div class="summary-grid">
           <div class="stat-box"><div class="label">ระยะจัดตั้ง TTP</div><div class="value">${ttpDist} กม.</div></div>
-          <div class="stat-box"><div class="label">TTP / ช่วง</div><div class="value">${numTTP} แห่ง / ${totalLegs} ช่วง</div></div>
+          <div class="stat-box"><div class="label">จำนวน TTP / ช่วง</div><div class="value">${numTTP} แห่ง / ${totalLegs} ช่วง</div></div>
           <div class="stat-box"><div class="label">ยานพาหนะทั้งสิ้น</div><div class="value">${totalVeh} คัน</div></div>
           <div class="stat-box"><div class="label">จำนวนกองร้อย</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
-          <div class="stat-box fuel"><div class="label">ระยะทางรวม/วัน</div><div class="value">${totalKm.toLocaleString()} กม.</div></div>
-          <div class="stat-box fuel"><div class="label">น้ำมันที่ต้องใช้/วัน</div><div class="value">${Math.ceil(totalFuel).toLocaleString()} ลิตร</div></div>
         </div>
         <div class="steps">
           <div class="step">
-            <div class="step-head">1. ระยะจัดตั้ง TTP และจำนวนรถ</div>
-            <div class="formula">ระยะจัดตั้ง TTP = ${ttpDist} กม. | ช่วงเต็ม ${fullLegs} ช่วง (ช่วงละ ${fullLegVeh} คัน)${remDist > 0 ? ` + ช่วงสุดท้าย ${remDist} กม. (${remVeh} คัน)` : ''}</div>
-            <div class="calc">รวมรถทั้งสิ้น = <strong>${totalVeh} คัน</strong> | <strong>${companies.toFixed(2)} กองร้อย</strong></div>
+            <div class="step-head">ขั้นตอนที่ 1 : ระยะทางจัดตั้ง TTP</div>
+            <div class="formula">สูตร: ระยะทางจัดตั้ง TTP = (10 − 1) × อัตราการเคลื่อนที่ ÷ 2</div>
+            <div class="calc">= 9 × ${rate} ÷ 2 = <strong>${ttpDist} กม.</strong></div>
+          </div>
+          <div class="step">
+            <div class="step-head">ขั้นตอนที่ 2 : แบ่งช่วงและจำนวน TTP</div>
+            <div class="formula">ระยะทางทั้งสิ้น ${totalDist} กม. ÷ ${ttpDist} กม.</div>
+            <div class="calc">= จัดตั้ง TTP <strong>${numTTP} แห่ง</strong> (${totalLegs} ช่วง: ช่วงเต็ม ${fullLegs} ช่วงๆ ละ ${ttpDist} กม.${remDist > 0 ? `, ช่วงสุดท้าย ${remDist} กม.` : ''})</div>
+          </div>
+          <div class="step">
+            <div class="step-head">ขั้นตอนที่ 3 : ยานพาหนะช่วงเต็ม (${fullLegs} ช่วง)</div>
+            <div class="formula">เวลาวงรอบ = 10 ชม. → 2 เที่ยว/วัน → ${cap} × 2 = ${cap * 2} ตัน/วัน/คัน</div>
+            <div class="calc">ช่วงละ = ${tons} ÷ ${cap * 2} → <strong>${fullLegVeh} คัน/ช่วง</strong> (รวม ${fullLegs} ช่วง = ${fullLegs * fullLegVeh} คัน)</div>
+          </div>
+          ${remDist > 0 ? `
+          <div class="step">
+            <div class="step-head">ขั้นตอนที่ 4 : ยานพาหนะช่วงสุดท้าย (${remDist} กม.)</div>
+            <div class="formula">เวลาวงรอบ = (2 × ${remDist} ÷ ${rate}) + 1 = ${remTurn} ชม. → ${remTrips} เที่ยว/วัน → ${remTons} ตัน/วัน/คัน</div>
+            <div class="calc">จำนวนรถช่วงสุดท้าย = ${tons} ÷ ${remTons} → <strong>${remVeh} คัน</strong></div>
+          </div>` : ''}
+          <div class="step">
+            <div class="step-head">ขั้นตอนสุดท้าย : รวมยานพาหนะและกองร้อย</div>
+            <div class="calc">รวมรถทั้งสิ้น = <strong>${totalVeh} คัน</strong> | จำนวนกองร้อย = ${totalVeh} ÷ ${unit} = <strong>${companies.toFixed(2)} กองร้อย</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calcFuel() {
+      const veh = parseFloat(document.getElementById('f-veh').value);
+      const dist = parseFloat(document.getElementById('f-dist').value);
+      const mult = parseFloat(document.getElementById('f-roundtrip').value);
+      const trips = parseFloat(document.getElementById('f-trips').value);
+      const kml = parseFloat(document.getElementById('f-kml').value);
+      const reserve = parseFloat(document.getElementById('f-reserve').value) || 0;
+      if ([veh, dist, trips, kml].some(v => isNaN(v)) || veh <= 0 || kml <= 0) return;
+
+      const totalKm = dist * mult * trips * veh;
+      const baseFuel = totalKm / kml;
+      const totalFuel = baseFuel * (1 + reserve / 100);
+      const fuelPerVeh = totalFuel / veh;
+
+      document.getElementById('fuel-result').innerHTML = `
+        <div class="card-title">ผลการคำนวณ — น้ำมันเชื้อเพลิง (สป.3)</div>
+        <div class="summary-grid">
+          <div class="stat-box fuel"><div class="label">ระยะทางรวมทั้งหมด</div><div class="value">${totalKm.toLocaleString()} กม.</div></div>
+          <div class="stat-box fuel"><div class="label">น้ำมันรวมทั้งหมด</div><div class="value">${Math.ceil(totalFuel).toLocaleString()} ลิตร</div></div>
+          <div class="stat-box fuel"><div class="label">เฉลี่ยต่อรถ 1 คัน</div><div class="value">${fuelPerVeh.toFixed(2)} ลิตร</div></div>
+        </div>
+        <div class="steps">
+          <div class="step fuel-step">
+            <div class="step-head">ขั้นตอนที่ 1 : หาระยะทางรวมทั้งหมด</div>
+            <div class="formula">สูตร: ระยะทาง × ${mult === 2 ? '2 (ไป–กลับ)' : '1 (เที่ยวเดียว)'} × จำนวนเที่ยว × จำนวนรถ</div>
+            <div class="calc">= ${dist} × ${mult} × ${trips} × ${veh} = <strong>${totalKm.toLocaleString()} กม.</strong></div>
           </div>
           <div class="step fuel-step">
-            <div class="step-head">2. คำนวณระยะทางรวมทั้งหมดต่อวัน</div>
-            <div class="formula">ช่วงเต็ม = ${fullLegs} × (2 × ${ttpDist} × 2 เที่ยว × ${fullLegVeh} คัน) = ${fullLegsKm.toLocaleString()} กม.${remDist > 0 ? ` | ช่วงสุดท้าย = 2 × ${remDist} × ${remTrips} เที่ยว × ${remVeh} คัน = ${remKm.toLocaleString()} กม.` : ''}</div>
-            <div class="calc">ระยะทางรวมทั้งหมด = <strong>${totalKm.toLocaleString()} กม.</strong></div>
-          </div>
-          <div class="step fuel-step">
-            <div class="step-head">3. คำนวณปริมาณน้ำมันเชื้อเพลิง (สป.3)</div>
+            <div class="step-head">ขั้นตอนที่ 2 : หาปริมาณน้ำมันเชื้อเพลิง (สป.3)</div>
             <div class="formula">สูตร: ระยะทางรวม ÷ อัตราสิ้นเปลือง${reserve > 0 ? ` (+ เผื่อสำรอง ${reserve}%)` : ''}</div>
             <div class="calc">= ${totalKm.toLocaleString()} ÷ ${kml} = ${baseFuel.toFixed(2)} ลิตร${reserve > 0 ? ` → รวมสำรอง = ${totalFuel.toFixed(2)} ลิตร` : ''} → <strong>${Math.ceil(totalFuel).toLocaleString()} ลิตร</strong></div>
+          </div>
+          <div class="step fuel-step">
+            <div class="step-head">ขั้นตอนที่ 3 : เฉลี่ยน้ำมันต่อรถ 1 คัน</div>
+            <div class="formula">สูตร: น้ำมันรวมทั้งหมด ÷ จำนวนรถ</div>
+            <div class="calc">= ${totalFuel.toFixed(2)} ÷ ${veh} = <strong>${fuelPerVeh.toFixed(2)} ลิตร/คัน</strong></div>
           </div>
         </div>
       `;
@@ -616,6 +656,7 @@
     calcDirect();
     calcShuttle();
     calcRelay();
+    calcFuel();
   </script>
 </body>
 </html>
