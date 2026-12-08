@@ -226,7 +226,7 @@
     <header>
       <div class="badge">วิชาการขนส่งด้วยรถยนต์ — บทที่ 5 &amp; สป.3</div>
       <h1>คำนวณการขนส่งบทที่ 5 และน้ำมันเชื้อเพลิง (สป.3)</h1>
-      <p>คำนวณการขนโดยตรง เทียวขน ส่งทอด และคำนวณน้ำมันเชื้อเพลิงแยกเฉพาะ พร้อมแสดงวิธีคิดทีละขั้นตอน</p>
+      <p>เลือกประเภทรถและระบุจำนวนคันได้ทันที พร้อมแสดงวิธีคิดทีละขั้นตอน</p>
     </header>
 
     <div class="tabs">
@@ -241,27 +241,33 @@
       <div class="card">
         <div class="card-title">1. การขนส่งโดยตรง (Direct Haul) — บทที่ 5</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadDirectPreset(645, 4, 36)">ตัวอย่าง 1: 645 ตัน (รยบ.เบา)</button>
-          <button class="preset-btn" onclick="loadDirectPreset(342, 4, 36)">ตัวอย่าง 2: 342 ตัน (รยบ.เบา)</button>
-          <button class="preset-btn" onclick="loadDirectPreset(360, 4, 36)">ตัวอย่างสไลด์: 360 ตัน</button>
+          <button class="preset-btn" onclick="loadDirectPreset(645, 4)">ตัวอย่าง 1: 645 ตัน (รยบ. 2 ½ ตัน)</button>
+          <button class="preset-btn" onclick="loadDirectPreset(342, 4)">ตัวอย่าง 2: 342 ตัน (รยบ. 2 ½ ตัน)</button>
+          <button class="preset-btn" onclick="loadDirectPreset(360, 12)">ตัวอย่าง: 360 ตัน (กึ่งพ่วง 12 ตัน)</button>
         </div>
         <div class="grid">
           <div class="field">
-            <label for="d-tons">จำนวน สป. ที่ต้องการขน (ตัน)</label>
-            <input type="number" id="d-tons" value="645" step="any" min="0" />
+            <label for="d-veh-type">เลือกประเภทรถ</label>
+            <select id="d-veh-type" onchange="applyVehCap('d-veh-type', 'd-cap')">
+              <option value="4" selected>รยบ. 2 ½ ตัน (ถนน อจย. = 4 ตัน/คัน)</option>
+              <option value="2.5">รยบ. 2 ½ ตัน (นอกเส้นทาง = 2.5 ตัน/คัน)</option>
+              <option value="5">รยบ. 5 ตัน / รยบ.ปกติขนาดใหญ่ (5 ตัน/คัน)</option>
+              <option value="12">รถกึ่งพ่วง 12 ตัน (12 ตัน/คัน)</option>
+              <option value="25">รถกึ่งพ่วงชานต่ำ 25 ตัน (25 ตัน/คัน)</option>
+              <option value="40">รถกึ่งพ่วงชานต่ำ 60 ตัน (เฉลี่ย 40 ตัน/คัน)</option>
+            </select>
           </div>
           <div class="field">
             <label for="d-cap">ขีดความสามารถบรรทุก (ตัน/คัน)</label>
             <input type="number" id="d-cap" value="4" step="any" min="0.1" />
           </div>
           <div class="field">
-            <label for="d-unit">จำนวนรถงานต่อกองร้อย (75%)</label>
-            <select id="d-unit">
-              <option value="36" selected>รยบ.เบา (75% = 36 คัน)</option>
-              <option value="24">รยบ.กลาง 12 ตัน (75% = 24 คัน)</option>
-              <option value="12">รยบ.กลาง 25 ตัน (75% = 12 คัน)</option>
-              <option value="18">รยบ.หนัก 60 ตัน (75% = 18 คัน)</option>
-            </select>
+            <label for="d-tons">จำนวน สป. ที่ต้องการขน (ตัน)</label>
+            <input type="number" id="d-tons" value="645" step="any" min="0" />
+          </div>
+          <div class="field">
+            <label for="d-veh-input">หรือระบุจำนวนรถที่มี (คัน) *(ไม่บังคับ)*</label>
+            <input type="number" id="d-veh-input" placeholder="เว้นว่าง = คำนวณจำนวนคัน" step="1" min="1" />
           </div>
         </div>
         <button class="calc-btn" onclick="calcDirect()">คำนวณการขนโดยตรง</button>
@@ -274,11 +280,26 @@
       <div class="card">
         <div class="card-title">2. การเทียวขน (Shuttle) — บทที่ 5</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadShuttlePreset(40, 645, 60, 2.5, 20, 4, 36)">โจทย์ 1: 40 กม. / 60 กม.ชม.</button>
-          <button class="preset-btn" onclick="loadShuttlePreset(50, 645, 50, 2.5, 20, 4, 36)">โจทย์ 2: 50 กม. / 50 กม.ชม.</button>
-          <button class="preset-btn" onclick="loadShuttlePreset(40, 576, 32, 2.5, 20, 4, 36)">ตัวอย่างสไลด์: 40 กม. / 32 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadShuttlePreset(40, 645, 60, 2.5, 20, 4)">โจทย์ 1: 40 กม. / 60 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadShuttlePreset(50, 645, 50, 2.5, 20, 4)">โจทย์ 2: 50 กม. / 50 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadShuttlePreset(40, 576, 32, 2.5, 20, 4)">ตัวอย่างสไลด์: 40 กม. / 32 กม.ชม.</button>
         </div>
         <div class="grid">
+          <div class="field">
+            <label for="s-veh-type">เลือกประเภทรถ</label>
+            <select id="s-veh-type" onchange="applyVehCap('s-veh-type', 's-cap')">
+              <option value="4" selected>รยบ. 2 ½ ตัน (ถนน อจย. = 4 ตัน/คัน)</option>
+              <option value="2.5">รยบ. 2 ½ ตัน (นอกเส้นทาง = 2.5 ตัน/คัน)</option>
+              <option value="5">รยบ. 5 ตัน (5 ตัน/คัน)</option>
+              <option value="12">รถกึ่งพ่วง 12 ตัน (12 ตัน/คัน)</option>
+              <option value="25">รถกึ่งพ่วงชานต่ำ 25 ตัน (25 ตัน/คัน)</option>
+              <option value="40">รถกึ่งพ่วงชานต่ำ 60 ตัน (เฉลี่ย 40 ตัน/คัน)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-cap">ขีดความสามารถบรรทุก (ตัน/คัน)</label>
+            <input type="number" id="s-cap" value="4" step="any" min="0.1" />
+          </div>
           <div class="field">
             <label for="s-dist">ระยะทางในการเทียวขน (กม.)</label>
             <input type="number" id="s-dist" value="40" step="any" min="0" />
@@ -300,17 +321,8 @@
             <input type="number" id="s-work" value="20" step="any" min="1" />
           </div>
           <div class="field">
-            <label for="s-cap">ขีดความสามารถบรรทุก (ตัน/คัน)</label>
-            <input type="number" id="s-cap" value="4" step="any" min="0.1" />
-          </div>
-          <div class="field">
-            <label for="s-unit">จำนวนรถงานต่อกองร้อย (75%)</label>
-            <select id="s-unit">
-              <option value="36" selected>รยบ.เบา (75% = 36 คัน)</option>
-              <option value="24">รยบ.กลาง 12 ตัน (75% = 24 คัน)</option>
-              <option value="12">รยบ.กลาง 25 ตัน (75% = 12 คัน)</option>
-              <option value="18">รยบ.หนัก 60 ตัน (75% = 18 คัน)</option>
-            </select>
+            <label for="s-veh-input">หรือระบุจำนวนรถที่มี (คัน) *(ไม่บังคับ)*</label>
+            <input type="number" id="s-veh-input" placeholder="เว้นว่าง = คำนวณจำนวนคัน" step="1" min="1" />
           </div>
         </div>
         <button class="calc-btn" onclick="calcShuttle()">คำนวณการเทียวขน</button>
@@ -323,10 +335,23 @@
       <div class="card">
         <div class="card-title">3. การส่งทอด (Relay) — บทที่ 5</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadRelayPreset(350, 576, 32, 12, 24)">ตัวอย่าง 1: 350 กม. / 576 ตัน / 32 กม.ชม.</button>
-          <button class="preset-btn" onclick="loadRelayPreset(456, 645, 40, 12, 24)">ตัวอย่าง 2: 456 กม. / 645 ตัน / 40 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadRelayPreset(350, 576, 32, 12)">ตัวอย่าง 1: 350 กม. / 576 ตัน / 32 กม.ชม.</button>
+          <button class="preset-btn" onclick="loadRelayPreset(456, 645, 40, 12)">ตัวอย่าง 2: 456 กม. / 645 ตัน / 40 กม.ชม.</button>
         </div>
         <div class="grid">
+          <div class="field">
+            <label for="r-veh-type">เลือกประเภทรถ</label>
+            <select id="r-veh-type" onchange="applyVehCap('r-veh-type', 'r-cap')">
+              <option value="12" selected>รถกึ่งพ่วง 12 ตัน (12 ตัน/คัน)</option>
+              <option value="25">รถกึ่งพ่วงชานต่ำ 25 ตัน (25 ตัน/คัน)</option>
+              <option value="40">รถกึ่งพ่วงชานต่ำ 60 ตัน (เฉลี่ย 40 ตัน/คัน)</option>
+              <option value="4">รยบ. 2 ½ ตัน (4 ตัน/คัน)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-cap">ขีดความสามารถบรรทุก (ตัน/คัน)</label>
+            <input type="number" id="r-cap" value="12" step="any" min="0.1" />
+          </div>
           <div class="field">
             <label for="relay-dist">ระยะทางทั้งสิ้น TT ต้นทาง–ปลายทาง (กม.)</label>
             <input type="number" id="relay-dist" value="350" step="any" min="1" />
@@ -339,19 +364,6 @@
             <label for="r-rate">อัตราการเคลื่อนที่ (กม./ชม.)</label>
             <input type="number" id="r-rate" value="32" step="any" min="1" />
           </div>
-          <div class="field">
-            <label for="r-cap">ขีดความสามารถบรรทุก (ตัน/คัน)</label>
-            <input type="number" id="r-cap" value="12" step="any" min="0.1" />
-          </div>
-          <div class="field">
-            <label for="r-unit">จำนวนรถงานต่อกองร้อย (75%)</label>
-            <select id="r-unit">
-              <option value="24" selected>รยบ.กลาง 12 ตัน (75% = 24 คัน)</option>
-              <option value="12">รยบ.กลาง 25 ตัน (75% = 12 คัน)</option>
-              <option value="18">รยบ.หนัก 60 ตัน (75% = 18 คัน)</option>
-              <option value="36">รยบ.เบา (75% = 36 คัน)</option>
-            </select>
-          </div>
         </div>
         <button class="calc-btn" onclick="calcRelay()">คำนวณการส่งทอด (Relay)</button>
       </div>
@@ -363,11 +375,24 @@
       <div class="card">
         <div class="card-title">4. คำนวณน้ำมันเชื้อเพลิง (สป.3)</div>
         <div class="preset-row">
-          <button class="preset-btn" onclick="loadFuelPreset(36, 40, 2, 4, 3, 0)">รยบ.ใหญ่ (36 คัน / 40 กม. / 4 เที่ยว / 3 กม.ลิตร)</button>
-          <button class="preset-btn" onclick="loadFuelPreset(24, 144, 2, 2, 1, 0)">รถหัวลากทางราบ (24 คัน / 144 กม. / 2 เที่ยว / 1 กม.ลิตร)</button>
+          <button class="preset-btn" onclick="loadFuelPreset(36, 40, 2, 4, 3, 0)">รยบ.ใหญ่ (36 คัน / 40 กม. / 4 เที่ยว)</button>
+          <button class="preset-btn" onclick="loadFuelPreset(24, 144, 2, 2, 1, 0)">รถหัวลากทางราบ (24 คัน / 144 กม. / 2 เที่ยว)</button>
           <button class="preset-btn" onclick="loadFuelPreset(18, 50, 2, 1, 0.8, 10)">ทางลาดชัน + สำรอง 10%</button>
         </div>
         <div class="grid">
+          <div class="field">
+            <label for="f-veh-type">เลือกประเภทรถ (เติมอัตราสิ้นเปลืองอัตโนมัติ)</label>
+            <select id="f-veh-type" onchange="applyVehCap('f-veh-type', 'f-kml')">
+              <option value="3" selected>รยบ.ปกติขนาดใหญ่ FAW / Isuzu (3 กม./ลิตร)</option>
+              <option value="1">รถหัวลาก Renault / M911 / Benz ทางราบ (1 กม./ลิตร)</option>
+              <option value="0.8">รถหัวลาก Renault ทางลาดชัน (0.8 กม./ลิตร)</option>
+              <option value="0.4">รถลากจูงหนัก M911 / Benz ทางลาดชัน (0.4 กม./ลิตร)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-kml">อัตราสิ้นเปลือง (กม./ลิตร)</label>
+            <input type="number" id="f-kml" value="3" step="any" min="0.1" />
+          </div>
           <div class="field">
             <label for="f-veh">จำนวนรถ (คัน)</label>
             <input type="number" id="f-veh" value="36" step="1" min="1" />
@@ -388,10 +413,6 @@
             <input type="number" id="f-trips" value="4" step="any" min="1" />
           </div>
           <div class="field">
-            <label for="f-kml">อัตราสิ้นเปลือง (กม./ลิตร)</label>
-            <input type="number" id="f-kml" value="3" step="any" min="0.1" />
-          </div>
-          <div class="field">
             <label for="f-reserve">เผื่อสำรอง (%)</label>
             <input type="number" id="f-reserve" value="0" step="any" min="0" />
           </div>
@@ -404,8 +425,8 @@
     <div class="rule-box">
       <strong>หลักเกณฑ์การคำนวณ (บทที่ 5 และ สป.3):</strong>
       <ul>
-        <li><strong>บทที่ 5:</strong> รยบ.เบา ถนน อจย. = 4 ตัน/คัน (36 คัน/กองร้อย) | <strong>จำนวนเที่ยวปัดลง / จำนวนรถปัดขึ้น</strong></li>
-        <li><strong>น้ำมัน (สป.3):</strong> <code>ระยะทางรวม (กม.) ÷ อัตราสิ้นเปลือง (กม./ลิตร)</code> | รยบ.ขนาดใหญ่ ≈ <strong>3 กม./ลิตร</strong>, รถหัวลากทางราบ ≈ <strong>1 กม./ลิตร</strong></li>
+        <li><strong>บทที่ 5:</strong> จำนวนเที่ยว/วัน <strong>ปัดลง</strong> | จำนวนยานพาหนะ <strong>ปัดขึ้น</strong></li>
+        <li><strong>น้ำมัน (สป.3):</strong> <code>ระยะทางรวม (กม.) ÷ อัตราสิ้นเปลือง (กม./ลิตร)</code></li>
       </ul>
     </div>
 
@@ -420,30 +441,33 @@
       document.getElementById('panel-' + tab).classList.add('active');
     }
 
-    function loadDirectPreset(tons, cap, unit) {
+    function applyVehCap(selectId, targetId) {
+      document.getElementById(targetId).value = document.getElementById(selectId).value;
+    }
+
+    function loadDirectPreset(tons, cap) {
       document.getElementById('d-tons').value = tons;
       document.getElementById('d-cap').value = cap;
-      document.getElementById('d-unit').value = unit;
+      document.getElementById('d-veh-input').value = '';
       calcDirect();
     }
 
-    function loadShuttlePreset(dist, tons, rate, delay, work, cap, unit) {
+    function loadShuttlePreset(dist, tons, rate, delay, work, cap) {
       document.getElementById('s-dist').value = dist;
       document.getElementById('s-tons').value = tons;
       document.getElementById('s-rate').value = rate;
       document.getElementById('s-delay').value = delay;
       document.getElementById('s-work').value = work;
       document.getElementById('s-cap').value = cap;
-      document.getElementById('s-unit').value = unit;
+      document.getElementById('s-veh-input').value = '';
       calcShuttle();
     }
 
-    function loadRelayPreset(dist, tons, rate, cap, unit) {
+    function loadRelayPreset(dist, tons, rate, cap) {
       document.getElementById('relay-dist').value = dist;
       document.getElementById('r-tons').value = tons;
       document.getElementById('r-rate').value = rate;
       document.getElementById('r-cap').value = cap;
-      document.getElementById('r-unit').value = unit;
       calcRelay();
     }
 
@@ -460,30 +484,44 @@
     function calcDirect() {
       const tons = parseFloat(document.getElementById('d-tons').value);
       const cap = parseFloat(document.getElementById('d-cap').value);
-      const unit = parseFloat(document.getElementById('d-unit').value);
-      if (isNaN(tons) || isNaN(cap) || cap <= 0 || isNaN(unit) || unit <= 0) return;
+      const customVeh = parseInt(document.getElementById('d-veh-input').value, 10);
+      if (isNaN(cap) || cap <= 0) return;
 
+      if (!isNaN(customVeh) && customVeh > 0) {
+        const totalCap = customVeh * cap;
+        document.getElementById('direct-result').innerHTML = `
+          <div class="card-title">ผลการคำนวณ — การขนโดยตรง (ระบุจำนวนรถ)</div>
+          <div class="summary-grid">
+            <div class="stat-box"><div class="label">จำนวนรถที่ระบุ</div><div class="value">${customVeh} คัน</div></div>
+            <div class="stat-box"><div class="label">ขน สป. ได้ทั้งหมด</div><div class="value">${totalCap.toLocaleString()} ตัน</div></div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-head">คำนวณน้ำหนักที่ขนได้ทั้งหมด</div>
+              <div class="formula">สูตร: จำนวนรถ × ขีดความสามารถบรรทุก (ตัน/คัน)</div>
+              <div class="calc">= ${customVeh} × ${cap} = <strong>${totalCap.toLocaleString()} ตัน</strong></div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (isNaN(tons)) return;
       const rawVeh = tons / cap;
       const veh = Math.ceil(rawVeh);
-      const companies = veh / unit;
 
       document.getElementById('direct-result').innerHTML = `
         <div class="card-title">ผลการคำนวณ — การขนโดยตรง (Direct Haul)</div>
         <div class="summary-grid">
           <div class="stat-box"><div class="label">จำนวนยานพาหนะ</div><div class="value">${veh} คัน</div></div>
-          <div class="stat-box"><div class="label">จำนวนกองร้อย รยบ.</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
+          <div class="stat-box"><div class="label">น้ำหนักบรรทุก/คัน</div><div class="value">${cap} ตัน</div></div>
         </div>
         <div class="steps">
           <div class="step">
-            <div class="step-head">ขั้นตอนที่ 1 : หาจำนวนยานพาหนะ</div>
+            <div class="step-head">หาจำนวนยานพาหนะ</div>
             <div class="formula">สูตร: จำนวนยานพาหนะ = จำนวนตันที่จะขน ÷ จำนวนตัน/คัน</div>
             <div class="calc">= ${tons} ÷ ${cap} = ${rawVeh.toFixed(2)} คัน → <strong>${veh} คัน</strong></div>
             ${rawVeh % 1 !== 0 ? '<div class="note">* มีเศษปัดขึ้นเป็นจำนวนเต็ม</div>' : ''}
-          </div>
-          <div class="step">
-            <div class="step-head">ขั้นตอนที่ 2 : หาจำนวนกองร้อย รยบ.</div>
-            <div class="formula">สูตร: จำนวนกองร้อย = จำนวนยานพาหนะ ÷ จำนวนรถงานต่อกองร้อย (75%)</div>
-            <div class="calc">= ${veh} ÷ ${unit} = <strong>${companies.toFixed(2)} กองร้อย</strong></div>
           </div>
         </div>
       `;
@@ -496,16 +534,43 @@
       const delay = parseFloat(document.getElementById('s-delay').value);
       const work = parseFloat(document.getElementById('s-work').value);
       const cap = parseFloat(document.getElementById('s-cap').value);
-      const unit = parseFloat(document.getElementById('s-unit').value);
-      if ([dist, tons, rate, delay, work, cap, unit].some(v => isNaN(v)) || rate <= 0 || cap <= 0 || unit <= 0) return;
+      const customVeh = parseInt(document.getElementById('s-veh-input').value, 10);
+      if ([dist, rate, delay, work, cap].some(v => isNaN(v)) || rate <= 0 || cap <= 0) return;
 
       const turnaround = Number(((2 * dist) / rate + delay).toFixed(2));
       const rawTrips = work / turnaround;
       const trips = Math.floor(rawTrips);
       const tonsPerDayPerVeh = cap * trips;
+
+      if (!isNaN(customVeh) && customVeh > 0) {
+        const totalCap = customVeh * tonsPerDayPerVeh;
+        document.getElementById('shuttle-result').innerHTML = `
+          <div class="card-title">ผลการคำนวณ — การเทียวขน (ระบุจำนวนรถ)</div>
+          <div class="summary-grid">
+            <div class="stat-box"><div class="label">เวลาวงรอบ</div><div class="value">${turnaround} ชม.</div></div>
+            <div class="stat-box"><div class="label">จำนวนเที่ยว/วัน</div><div class="value">${trips} เที่ยว</div></div>
+            <div class="stat-box"><div class="label">จำนวนรถที่ระบุ</div><div class="value">${customVeh} คัน</div></div>
+            <div class="stat-box"><div class="label">ขน สป. ได้/วัน</div><div class="value">${totalCap.toLocaleString()} ตัน</div></div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-head">1. เวลาวงรอบ &amp; จำนวนเที่ยว/วัน</div>
+              <div class="formula">เวลาวงรอบ = (2 × ${dist} ÷ ${rate}) + ${delay} = ${turnaround} ชม.</div>
+              <div class="calc">จำนวนเที่ยว/วัน = ${work} ÷ ${turnaround} = ${rawTrips.toFixed(2)} → <strong>${trips} เที่ยว/วัน</strong> (ปัดลง)</div>
+            </div>
+            <div class="step">
+              <div class="step-head">2. ปริมาณ สป. ที่ขนได้ต่อวัน</div>
+              <div class="formula">สูตร: จำนวนรถ × ตัน/คัน × จำนวนเที่ยว/วัน</div>
+              <div class="calc">= ${customVeh} × ${cap} × ${trips} = <strong>${totalCap.toLocaleString()} ตัน/วัน</strong></div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (isNaN(tons)) return;
       const rawVeh = tons / tonsPerDayPerVeh;
       const veh = Math.ceil(rawVeh);
-      const companies = veh / unit;
 
       document.getElementById('shuttle-result').innerHTML = `
         <div class="card-title">ผลการคำนวณ — การเทียวขน (Shuttle)</div>
@@ -514,7 +579,6 @@
           <div class="stat-box"><div class="label">จำนวนเที่ยว/วัน</div><div class="value">${trips} เที่ยว</div></div>
           <div class="stat-box"><div class="label">จำนวนตัน/วัน/คัน</div><div class="value">${tonsPerDayPerVeh} ตัน</div></div>
           <div class="stat-box"><div class="label">จำนวนยานพาหนะ</div><div class="value">${veh} คัน</div></div>
-          <div class="stat-box"><div class="label">จำนวนกองร้อย</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
         </div>
         <div class="steps">
           <div class="step">
@@ -539,11 +603,6 @@
             <div class="calc">= ${tons} ÷ ${tonsPerDayPerVeh} = ${rawVeh.toFixed(2)} → <strong>${veh} คัน</strong></div>
             ${rawVeh % 1 !== 0 ? '<div class="note">* จำนวนรถมีเศษ ปัดขึ้นเป็นจำนวนเต็ม</div>' : ''}
           </div>
-          <div class="step">
-            <div class="step-head">ขั้นตอนที่ 5 : หาจำนวนกองร้อย รยบ.</div>
-            <div class="formula">สูตร: จำนวนกองร้อย = จำนวนยานพาหนะ ÷ จำนวนรถงานต่อกองร้อย (75%)</div>
-            <div class="calc">= ${veh} ÷ ${unit} = <strong>${companies.toFixed(2)} กองร้อย</strong></div>
-          </div>
         </div>
       `;
     }
@@ -553,8 +612,7 @@
       const tons = parseFloat(document.getElementById('r-tons').value);
       const rate = parseFloat(document.getElementById('r-rate').value);
       const cap = parseFloat(document.getElementById('r-cap').value);
-      const unit = parseFloat(document.getElementById('r-unit').value);
-      if ([totalDist, tons, rate, cap, unit].some(v => isNaN(v)) || rate <= 0 || cap <= 0 || unit <= 0) return;
+      if ([totalDist, tons, rate, cap].some(v => isNaN(v)) || rate <= 0 || cap <= 0) return;
 
       const ttpDist = ((10 - 1) * rate) / 2;
       const fullLegs = Math.floor(totalDist / ttpDist);
@@ -572,7 +630,6 @@
       }
 
       const totalVeh = fullLegs * fullLegVeh + remVeh;
-      const companies = totalVeh / unit;
 
       document.getElementById('relay-result').innerHTML = `
         <div class="card-title">ผลการคำนวณ — การส่งทอด (Relay)</div>
@@ -580,7 +637,6 @@
           <div class="stat-box"><div class="label">ระยะจัดตั้ง TTP</div><div class="value">${ttpDist} กม.</div></div>
           <div class="stat-box"><div class="label">จำนวน TTP / ช่วง</div><div class="value">${numTTP} แห่ง / ${totalLegs} ช่วง</div></div>
           <div class="stat-box"><div class="label">ยานพาหนะทั้งสิ้น</div><div class="value">${totalVeh} คัน</div></div>
-          <div class="stat-box"><div class="label">จำนวนกองร้อย</div><div class="value">${companies.toFixed(2)} กองร้อย</div></div>
         </div>
         <div class="steps">
           <div class="step">
@@ -605,8 +661,8 @@
             <div class="calc">จำนวนรถช่วงสุดท้าย = ${tons} ÷ ${remTons} → <strong>${remVeh} คัน</strong></div>
           </div>` : ''}
           <div class="step">
-            <div class="step-head">ขั้นตอนสุดท้าย : รวมยานพาหนะและกองร้อย</div>
-            <div class="calc">รวมรถทั้งสิ้น = <strong>${totalVeh} คัน</strong> | จำนวนกองร้อย = ${totalVeh} ÷ ${unit} = <strong>${companies.toFixed(2)} กองร้อย</strong></div>
+            <div class="step-head">ขั้นตอนสุดท้าย : รวมยานพาหนะทั้งสิ้น</div>
+            <div class="calc">รวมรถทั้งสิ้น = <strong>${totalVeh} คัน</strong></div>
           </div>
         </div>
       `;
